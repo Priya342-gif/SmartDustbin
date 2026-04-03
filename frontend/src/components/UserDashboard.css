@@ -741,8 +741,225 @@ html {
   to {
     transform: translateX(0);
     opacity: 1;
-
   }
+}
 
+/* ===== GO GREEN INITIATIVES ===== */
+.ud-go-green-floating {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+  cursor: pointer;
+  z-index: 50;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
 
+.ud-go-green-floating:hover {
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 12px 25px rgba(16, 185, 129, 0.5);
+}
+
+.ud-gg-icon {
+  animation: floatLeaf 3s ease-in-out infinite;
+}
+
+@keyframes floatLeaf {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+.ud-gg-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.ud-gg-modal {
+  background: white;
+  width: 90%;
+  max-width: 650px;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+}
+
+.ud-gg-modal-header {
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+}
+
+.ud-gg-modal-header h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #064e3b;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.ud-gg-close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.ud-gg-close:hover {
+  background: #e2e8f0;
+  color: #ef4444;
+}
+
+.ud-gg-modal-content {
+  padding: 0;
+}
+
+.ud-gg-hero {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 1px solid #a7f3d0;
+}
+
+.ud-gg-hero h4 {
+  margin: 0 0 0.5rem 0;
+  color: #065f46;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.ud-gg-hero p {
+  margin: 0;
+  color: #047857;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ud-gg-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  padding: 1.75rem;
+}
+
+@media (max-width: 600px) {
+  .ud-gg-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ud-gg-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  transition: all 0.2s;
+}
+
+.ud-gg-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.1);
+  border-color: #a7f3d0;
+}
+
+.ud-gg-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ud-gg-icon-wrapper.bg-green { background: #d1fae5; }
+.ud-gg-icon-wrapper.bg-blue { background: #dbeafe; }
+.ud-gg-icon-wrapper.bg-orange { background: #ffedd5; }
+.ud-gg-icon-wrapper.bg-purple { background: #ede9fe; }
+
+.ud-gg-card-text h5 {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.ud-gg-card-text p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.ud-gg-footer {
+  padding: 0 1.75rem 1.75rem;
+  text-align: center;
+}
+
+.ud-gg-pledge-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.85rem;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  transition: all 0.2s;
+}
+
+.ud-gg-pledge-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

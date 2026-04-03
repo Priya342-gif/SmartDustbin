@@ -12,7 +12,7 @@ MODEL_PATH = "waste_classifier.tflite"
 CLASSES = ['Hazardous', 'Organic', 'Recyclable']
 INPUT_SIZE = (224, 224)
 
-IP_ADDRESS = "10.47.206.93"    # DroidCam IP (change this)
+IP_ADDRESS = "10.78.227.93"    # DroidCam IP (change this)
 PORT = "4747"
 STREAM_URLS = [
     f"http://{IP_ADDRESS}:{PORT}/video",

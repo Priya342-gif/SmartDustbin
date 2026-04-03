@@ -5,6 +5,7 @@ import { AuthContext } from '../context/AuthContext';
 import { Leaf, Mail, Lock, User, Hash, Eye, EyeOff, AlertCircle, CheckCircle, Building2, ArrowLeft } from 'lucide-react';
 import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
 import Particles from '../components/Particles';
+import TextType from '../components/TextType';
 import './Auth.css';
 
 
@@ -178,7 +179,7 @@ const Auth = ({ initialMode = 'login' }) => {
         {!selectedRole ? (
           <div className="role-selection-view">
             <div className="auth-header-wrapper">
-              <h1>Welcome to Ecotect</h1>
+              <TextType as="h1" text="Welcome to EcoTech" typingSpeed={60} cursorCharacter="|" />
               <p className="auth-tagline">Pioneering Smart Waste Management</p>
             </div>
             
@@ -211,7 +212,7 @@ const Auth = ({ initialMode = 'login' }) => {
             </button>
 
             <div className="auth-header-wrapper">
-              <h1>{mode === 'signup' ? "Join Ecotect" : "Access Ecotect"}</h1>
+              <TextType as="h1" text={mode === 'signup' ? "Join EcoTech" : "Access EcoTech"} typingSpeed={60} cursorCharacter="|" />
               <p className="auth-tagline">
                 {mode === 'signup' 
                   ? `Register as a ${selectedRole === 'user' ? 'Resident' : 'Municipality'}`
