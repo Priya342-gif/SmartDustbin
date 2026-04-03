@@ -3,8 +3,8 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import axios from 'axios';
 import { io } from 'socket.io-client';
-import { 
-  AlertTriangle, Truck, Check, Bell, BellOff, MapPin, 
+import {
+  AlertTriangle, Truck, Check, Bell, BellOff, MapPin,
   Activity, Info, AlertOctagon, X
 } from 'lucide-react';
 import 'leaflet/dist/leaflet.css';
@@ -121,13 +121,13 @@ const LiveMap = () => {
   return (
     <div className="livemap-container">
       <div className="map-wrapper">
-        <div className="map-internal-header" style={{ position:'absolute', top:0, left:0, right:0, zIndex:1000, background:'rgba(255,255,255,0.9)', padding:'1rem 1.5rem', display:'flex', justifyContent:'space-between', alignItems:'center', borderBottom:'1px solid #e2e8f0', borderRadius: '16px 16px 0 0' }}>
+        <div className="map-internal-header" style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1000, background: 'rgba(255,255,255,0.9)', padding: '1rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', borderRadius: '16px 16px 0 0' }}>
           <div>
-            <h2 style={{ margin:0, fontFamily:'Poppins, sans-serif', fontSize:'1.2rem', color:'#1e293b' }}>Live Fleet Map</h2>
-            <p style={{ margin:0, fontSize:'0.85rem', color:'#64748b' }}>{bins.length || 8} bins tracked • Live</p>
+            <h2 style={{ margin: 0, fontFamily: 'Poppins, sans-serif', fontSize: '1.2rem', color: '#1e293b' }}>Live Fleet Map</h2>
+            <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b' }}>{bins.length || 8} bins tracked • Live</p>
           </div>
-          <div style={{ background:'#dcfce7', color:'#166534', padding:'0.25rem 0.75rem', borderRadius:'99px', fontSize:'0.8rem', fontWeight:'700', display:'flex', alignItems:'center', gap:'0.25rem' }}>
-            <span className="live-dot" style={{width:'8px', height:'8px', background:'#22c55e', borderRadius:'50%'}}></span> Real-time
+          <div style={{ background: '#dcfce7', color: '#166534', padding: '0.25rem 0.75rem', borderRadius: '99px', fontSize: '0.8rem', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+            <span className="live-dot" style={{ width: '8px', height: '8px', background: '#22c55e', borderRadius: '50%' }}></span> Real-time
           </div>
         </div>
         <MapContainer center={[centerLat, centerLng]} zoom={12} style={{ height: '100%', width: '100%', borderRadius: '16px', paddingTop: '70px' }}>
@@ -141,8 +141,8 @@ const LiveMap = () => {
                 <Popup className="custom-popup">
                   <div className="popup-content">
                     <h4>{bin.binId}</h4>
-                    <p className="popup-location"><MapPin size={12}/> {bin.location} ({bin.ward})</p>
-                    
+                    <p className="popup-location"><MapPin size={12} /> {bin.location} ({bin.ward})</p>
+
                     <div className="popup-stats">
                       <div className="stat-col">
                         <span className="stat-label">Fill Level</span>
@@ -174,7 +174,7 @@ const LiveMap = () => {
             )
           ))}
         </MapContainer>
-        
+
         {/* Floating map legend overlay */}
         <div className="map-legend">
           <h4>Status Legend</h4>
@@ -216,25 +216,25 @@ const LiveMap = () => {
                       <strong>{alert.alertType}</strong>
                     </div>
                     <span className="alert-time">
-                      {new Date(alert.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                      {new Date(alert.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
-                  
+
                   <div className="alert-body">
                     <p className="alert-msg">{alert.message}</p>
                     <p className="alert-bin-ref">Target ID: <strong>{alert.binId}</strong></p>
                   </div>
 
                   <div className="alert-actions">
-                    <button 
-                      className="alert-btn btn-dispatch" 
+                    <button
+                      className="alert-btn btn-dispatch"
                       onClick={() => handleResolveAlert(alert._id, true, alert.binId)}
                       disabled={loadingDispatch}
                     >
                       <Truck size={14} /> Dispatch Now
                     </button>
-                    <button 
-                      className="alert-btn btn-dismiss" 
+                    <button
+                      className="alert-btn btn-dismiss"
                       onClick={() => handleResolveAlert(alert._id)}
                       disabled={loadingDispatch}
                     >

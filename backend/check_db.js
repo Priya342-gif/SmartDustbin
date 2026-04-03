@@ -1,27 +1,11 @@
-require('dotenv').config();
 const mongoose = require('mongoose');
-const User = require('./models/User');
+require('dotenv').config();
 
-async function checkDB() {
-  try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/smartwater');
-    console.log('Successfully connected to MongoDB.');
-    console.log('--- Database Contents ---');
-    
-    const users = await User.find({}, '-password'); // Exclude password hash for safety
-    
-    if (users.length === 0) {
-      console.log('No users found in the database yet.');
-    } else {
-      console.log(`Found ${users.length} user(s):`);
-      console.log(JSON.stringify(users, null, 2));
-    }
-    
-  } catch (err) {
-    console.error('Error connecting to MongoDB:', err.message);
-  } finally {
-    mongoose.connection.close();
-  }
-}
-
-checkDB();
+mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/smart-waste').then(async () => {
+  const User = require('./models/User');
+  const logs = await User.find({}, 'name email points createdAt binId');
+  const fs = require('fs');
+  fs.writeFileSync('db_output.json', JSON.stringify(logs, null, 2), 'utf8');
+  console.log("Written to db_output.json");
+  process.exit(0);
+});
